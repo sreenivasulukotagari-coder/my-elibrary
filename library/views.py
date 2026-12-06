@@ -1,4 +1,5 @@
 
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login, logout
 from django.shortcuts import redirect
@@ -80,6 +81,7 @@ from django.contrib.auth.models import User
 from django.db.models import Count
 from .models import BookView, VisitorLog
 
+@staff_member_required
 def admin_dashboard(request):
     total_visitors = VisitorLog.objects.count()
     total_members = User.objects.count()
