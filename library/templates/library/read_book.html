@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ book.title }}</title>
+</head>
+<body>
+    <h2>{{ book.title }}</h2>
+    <p>Author: {{ book.author }}</p>
+
+    <iframe
+        src="{{ book.pdf_file.url }}"
+        width="100%"
+        height="700px">
+    </iframe>
+
+    <p>
+        <a href="/">Back to Library</a>
+    </p>
+</body>
+</html>

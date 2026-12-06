@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My E-Library</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #26334a;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 7%;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        nav a {
+            color: #172554;
+            text-decoration: none;
+            margin-right: 22px;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 45px 7%;
+            background: #dbeafe;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-top: 0;
+        }
+
+        .container {
+            padding: 30px 7%;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        button {
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .book {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .book img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .book h3 {
+            color: #172554;
+        }
+
+        .book a {
+            display: inline-block;
+            padding: 10px 13px;
+            margin: 5px 3px 0 0;
+            border-radius: 6px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .book a.download {
+            background: #15803d;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 My E-Library</h1>
+    <p>Your digital world of knowledge</p>
+</header>
+
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/admin/">Admin</a>
+
+    {% if user.is_authenticated %}
+        <span>Welcome, {{ user.username }}</span>
+        <a href="{% url 'student_logout' %}">Logout</a>
+    {% else %}
+        <a href="{% url 'student_login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</nav>
+
+
+<section class="hero">
+    <h2>Welcome to E-Library</h2>
+    <p>Discover, read and download your favourite books.</p>
+</section>
+
+<div class="container">
+
+    <h2>Explore Books</h2>
+
+    <form method="GET">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by title or author"
+            value="{{ search_query }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+                <option value="{{ category }}"
+                    {% if selected_category == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="books">
+
+        {% for book in books %}
+
+        <div class="book">
+
+            {% if book.cover %}
+                <img src="{{ book.cover.url }}" alt="{{ book.title }}">
+            {% else %}
+                <p>No cover image</p>
+            {% endif %}
+
+            <h3>{{ book.title }}</h3>
+
+            <p>Author: {{ book.author }}</p>
+            <p>Category: {{ book.category }}</p>
+            <p>{{ book.description }}</p>
+
+            <a href="{% url 'read_book' book.id %}">Read</a>
+            <a href="{{ book.pdf_file.url }}" download class="download">
+                Download
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No books found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 My E-Library | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

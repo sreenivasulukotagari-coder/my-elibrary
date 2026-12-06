@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Library Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 25px;
+        }
+        h1 { color: #1e293b; }
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            min-width: 180px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+        .number {
+            font-size: 30px;
+            color: #2563eb;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th { background: #e2e8f0; }
+    </style>
+</head>
+<body>
+
+<h1>E-Library Admin Dashboard</h1>
+
+<div class="cards">
+    <div class="card">
+        Total Visitors
+        <div class="number">{{ total_visitors }}</div>
+    </div>
+
+    <div class="card">
+        Registered Members
+        <div class="number">{{ total_members }}</div>
+    </div>
+
+    <div class="card">
+        Total Book Views
+        <div class="number">{{ total_views }}</div>
+    </div>
+</div>
+
+<h2>Most Viewed Books</h2>
+<table>
+    <tr>
+        <th>Book Title</th>
+        <th>Total Views</th>
+    </tr>
+    {% for book in popular_books %}
+    <tr>
+        <td>{{ book.book__title }}</td>
+        <td>{{ book.total }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">No book views yet.</td></tr>
+    {% endfor %}
+</table>
+
+<h2>Recent Book Views</h2>
+<table>
+    <tr>
+        <th>Book Title</th>
+        <th>Visitor Email</th>
+        <th>Viewed At</th>
+    </tr>
+    {% for view in recent_views %}
+    <tr>
+        <td>{{ view.book.title }}</td>
+        <td>
+            {% if view.user and view.user.email %}
+                {{ view.user.email }}
+            {% else %}
+                Anonymous visitor
+            {% endif %}
+        </td>
+        <td>{{ view.viewed_at }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No views yet.</td></tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
