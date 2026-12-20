@@ -50,6 +50,8 @@ if os.environ.get('AWS_STORAGE_BUCKET_NAME'):
     AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
     AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME')
     AWS_S3_ENDPOINT_URL = os.environ.get('AWS_S3_ENDPOINT_URL')
+    AWS_S3_CUSTOM_DOMAIN = 'mcgahlbkntfppljbjuzq.supabase.co/storage/v1/object/public/elibrary-books'
+    AWS_S3_URL_PROTOCOL = 'https:'
     AWS_S3_REGION_NAME = os.environ.get('AWS_S3_REGION_NAME')
     AWS_S3_FILE_OVERWRITE = False
     AWS_DEFAULT_ACL = None
