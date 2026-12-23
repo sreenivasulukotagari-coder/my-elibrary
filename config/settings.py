@@ -53,6 +53,7 @@ if os.environ.get('AWS_STORAGE_BUCKET_NAME'):
     AWS_S3_CUSTOM_DOMAIN = 'mcgahlbkntfppljbjuzq.supabase.co/storage/v1/object/public/elibrary-books'
     AWS_S3_URL_PROTOCOL = 'https:'
     AWS_S3_REGION_NAME = os.environ.get('AWS_S3_REGION_NAME')
+    AWS_S3_ADDRESSING_STYLE = 'path'
     AWS_S3_FILE_OVERWRITE = False
     AWS_DEFAULT_ACL = None
     AWS_QUERYSTRING_AUTH = False
