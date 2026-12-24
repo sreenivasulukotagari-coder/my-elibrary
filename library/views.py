@@ -104,6 +104,7 @@ def admin_dashboard(request):
         'popular_books': popular_books,
         'recent_views': recent_views,
     })
+
 def register(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
@@ -113,7 +114,15 @@ def register(request):
             user.email = request.POST.get('email', '').strip()
             user.save()
 
+            old_session_key = request.session.session_key
+
             login(request, user)
+
+            if old_session_key:
+                VisitorLog.objects.filter(
+                    session_key=old_session_key
+                ).update(user=user)
+
             return redirect('book_list')
     else:
         form = UserCreationForm()
@@ -121,7 +130,8 @@ def register(request):
     return render(request, 'library/register.html', {
         'form': form
     })
-from django.contrib.auth import authenticate
+
+
 
 def student_login(request):
     if request.method == 'POST':
@@ -135,7 +145,17 @@ def student_login(request):
         )
 
         if user is not None:
+            # Remember the visitor's old session
+            old_session_key = request.session.session_key
+
             login(request, user)
+
+            # Link the previous visitor record to this account
+            if old_session_key:
+                VisitorLog.objects.filter(
+                    session_key=old_session_key
+                ).update(user=user)
+
             return redirect('book_list')
 
         return render(request, 'library/login.html', {
@@ -143,6 +163,7 @@ def student_login(request):
         })
 
     return render(request, 'library/login.html')
+
 def student_logout(request):
     logout(request)
     return redirect('book_list')
